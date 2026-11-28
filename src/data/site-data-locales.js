@@ -72,6 +72,10 @@ export const SITE_DATA_LOCALE_OVERRIDES = Object.freeze({
                 role: 'Developer',
                 description: 'Genius, billionaire, playboy, philanthropist.',
             }),
+            'team-member-boxingharmoni': Object.freeze({
+                role: 'Developer',
+                description: "— Something isn't working?\nTry again. A-a-a-a-a still not working again? Well then I can't help you here, bro, turn to the Lord",
+            }),
         }),
         supportPage: Object.freeze({
             buttons: Object.freeze({
@@ -151,6 +155,10 @@ export const SITE_DATA_LOCALE_OVERRIDES = Object.freeze({
             'team-member-1785807031088-1': Object.freeze({
                 role: 'Розробник',
                 description: 'Геній, мільярдер, плейбой, філантроп.',
+            }),
+            'team-member-boxingharmoni': Object.freeze({
+                role: 'Розробник',
+                description: '— Щось не працює?\nспробуй заново. А-а-а-а-а і заново не виходить, ну тоді я тут не допоможу, рідний, звертайся до господа',
             }),
         }),
         supportPage: Object.freeze({

@@ -1266,11 +1266,14 @@ body.route-ready {
 /* Team marquee (≥ 5 members) */
 .team-marquee-wrap {
     overflow: hidden;
+    width: 100%;
 }
 
 .team-marquee-track {
     display: flex;
     gap: 2px;
+    width: max-content;
+    padding-right: 2px;
     animation: marquee 28s linear infinite;
 }
 

@@ -315,6 +315,14 @@ export const DEFAULT_SITE_DATA = {
             "avatarUrl": "https://i.pinimg.com/736x/1a/a9/57/1aa9578832f914e1a1113b317246df56.jpg",
             "description": "Гений, миллиардер, плейбой, филантроп.",
             "sortOrder": 4
+        },
+        {
+            "id": "team-member-boxingharmoni",
+            "name": "BoxingHarmoni",
+            "role": "Разработчик",
+            "avatarUrl": "./assets/images/team/boxingharmoni.webp",
+            "description": "— Что-то не работает?\nпопробуй заново. А-а-а-а-а и заново не получается ну тогда я тут не помогу родной оброшайся к господу",
+            "sortOrder": 5
         }
     ],
     "supportPage": {
