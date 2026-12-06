@@ -11,7 +11,7 @@ export const DEFAULT_SITE_DATA = {
         {
             "id": "strange-visuals",
             "title": "Strange Visuals",
-            "version": "2.0.0",
+            "version": "2.1.0",
             "tag": "active",
             "flag": "release",
             "status": "active",
@@ -22,96 +22,701 @@ export const DEFAULT_SITE_DATA = {
             "cardBannerUrl": "./assets/media/strange-visuals/card-banner.jpg",
             "summary": "Strange Visuals сфокусирован на визуальных улучшениях, которые не нарушают правила серверов.",
             "instructions": [
-                "Установите Minecraft Fabric 1.21.11 в вашем лаунчере.",
-                "Скачайте Fabric API: https://modrinth.com/mod/fabric-api и закиньте файл в папку mods.",
-                "После этого скачайте наш мод и тоже закиньте его в папку mods.",
-                "Готово — можно запускать."
+                "В лаунчере выберите Minecraft 1.21.11 и установите Fabric Loader 0.20.1 или новее.",
+                "Скачайте Strange-2.1.0.jar и поместите файл в папку mods.",
+                "Запустите этот профиль Minecraft с Java 21 или новее."
             ],
-            "sourceUrl": "https://github.com/KurumaOfficial/1.21.8-Strange-Visuals-legacy",
-            "downloadUrl": "./assets/files/strangevisuals-2.0.32.jar",
-            "downloadName": "strangevisuals-2.0.32.jar",
+            "sourceUrl": "",
+            "downloadUrl": "https://github.com/KurumaOfficial/kurumaofficial.github.io/releases/download/strange-visuals-2.1.0/Strange-2.1.0.jar",
+            "downloadName": "Strange-2.1.0.jar",
             "detailUrl": "products/strange-visuals/",
             "note": "Файл мода доступен по кнопке ниже.",
             "autoRouteRedirect": false,
             "routeModules": {
-                "player": [
+                "visual": [
                     {
-                        "name": "Косметика",
-                        "nameEn": "Cosmetics",
+                        "name": "HitWaves",
+                        "nameEn": "HitWaves",
                         "enabled": false
                     },
                     {
-                        "name": "Улучшенные руки",
-                        "nameEn": "Better Hands",
+                        "name": "Анимации",
+                        "nameEn": "Animations",
                         "enabled": false
                     },
                     {
-                        "name": "Эффекты ударов",
-                        "nameEn": "Hit Effect",
+                        "name": "Бег ниндзя",
+                        "nameEn": "Ninja Run",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Блеск чар",
+                        "nameEn": "Glint",
                         "enabled": false
                     },
                     {
-                        "name": "Эффекты убийств",
-                        "nameEn": "Kill Effect",
+                        "name": "Волновой плащ",
+                        "nameEn": "Waving Cape",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Выпавшие предметы",
+                        "nameEn": "Dropped Items",
                         "enabled": false
                     },
                     {
-                        "name": "Неймтеги",
+                        "name": "Границы",
+                        "nameEn": "Borders",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Граффити",
+                        "nameEn": "Graffiti",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Дальность удара",
+                        "nameEn": "Hit Range",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Зум",
+                        "nameEn": "Zoom",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Имена стрел",
+                        "nameEn": "Arrow Nametag",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Китайская шляпа",
+                        "nameEn": "China Hat",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Компаньоны",
+                        "nameEn": "Companions",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Круги прыжков",
+                        "nameEn": "Jump Circles",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Масштаб игроков",
+                        "nameEn": "Player Scale",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Модели косметики",
+                        "nameEn": "Cosmetic Models",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Настройки камеры",
+                        "nameEn": "Camera Tweaks",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Нимб",
+                        "nameEn": "Halo",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Нимб из огоньков",
+                        "nameEn": "Sprite Halo",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Нимб-кольцо",
+                        "nameEn": "Ring Halo",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Носимый свет",
+                        "nameEn": "Worn light",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Обводка игроков",
+                        "nameEn": "Player Outlines",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Орбитальные сферы",
+                        "nameEn": "Orbiting spheres",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Оттенок мира",
+                        "nameEn": "World Tint",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Плащи косметики",
+                        "nameEn": "Cosmetic Capes",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Подмена скинов",
+                        "nameEn": "Skin Swap",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Подписи игроков",
                         "nameEn": "Name Tags",
                         "enabled": false
                     },
                     {
-                        "name": "Таргет ESP",
-                        "nameEn": "Target ESP",
+                        "name": "Подсветка блоков",
+                        "nameEn": "Block Highlight",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Подсветка ломания",
+                        "nameEn": "Break highlight",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Подсветка целей друзей",
+                        "nameEn": "Friends Target Render",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Подсветка цели",
+                        "nameEn": "Target Render",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Подстройка частиц",
+                        "nameEn": "Particle tweaks",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Попугай на плече",
+                        "nameEn": "Shoulder Parrot",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Прозрачность предмета в руке",
+                        "nameEn": "Held Item Opacity",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Радиус предмета",
+                        "nameEn": "Item Radius",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Размытие вдали",
+                        "nameEn": "Fog Blur",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Руди",
+                        "nameEn": "Rudy",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Следы",
+                        "nameEn": "Trails",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Таймер ТНТ",
+                        "nameEn": "TNT Timer",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Траектории",
+                        "nameEn": "Trajectories",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Фирменный плащ",
+                        "nameEn": "Signature Cape",
+                        "enabled": false,
+                        "wardrobe": true
+                    },
+                    {
+                        "name": "Хитбоксы",
+                        "nameEn": "Hitboxes",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Цвет брони",
+                        "nameEn": "Armor Color",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Цвет попадания",
+                        "nameEn": "Hit Color",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Числа урона",
+                        "nameEn": "Damage Numbers",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Шейдер Рук",
+                        "nameEn": "Hands Shader",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Эмоции",
+                        "nameEn": "Emotes",
                         "enabled": false
                     }
                 ],
                 "world": [
                     {
-                        "name": "Шейдеры",
-                        "nameEn": "Shaders",
+                        "name": "GPS",
+                        "nameEn": "GPS",
                         "enabled": false
                     },
                     {
-                        "name": "Атмосфера",
-                        "nameEn": "Ambience",
+                        "name": "JumpHit",
+                        "nameEn": "JumpHit",
                         "enabled": false
                     },
                     {
-                        "name": "Фильтры",
-                        "nameEn": "Filters",
-                        "enabled": true
+                        "name": "Время",
+                        "nameEn": "Time",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Кубики",
+                        "nameEn": "Cubes",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Призрак",
+                        "nameEn": "Ghost",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Прыг кубики",
+                        "nameEn": "Dash Cubes",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Свет",
+                        "nameEn": "Light",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Туман",
+                        "nameEn": "Fog",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Физика предметов",
+                        "nameEn": "Item Physics",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Цвет неба",
+                        "nameEn": "Sky Color",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Яркость",
+                        "nameEn": "Bright",
+                        "enabled": false
                     }
                 ],
-                "utils": [
+                "particles": [
                     {
-                        "name": "Фейк игрок",
+                        "name": "Окружающие частицы",
+                        "nameEn": "Ambient Particles",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Пузыри ударов",
+                        "nameEn": "Hit Bubbles",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Частицы тотема",
+                        "nameEn": "Totem Particles",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Частицы ударов",
+                        "nameEn": "Hit Particles",
+                        "enabled": false
+                    }
+                ],
+                "client": [
+                    {
+                        "name": "Discord Rich Presence",
+                        "nameEn": "Discord Rich Presence",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Module Sounds",
+                        "nameEn": "Module Sounds",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Авто бег",
+                        "nameEn": "Auto Run",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Авто респавн",
+                        "nameEn": "Auto Respawn",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Время игры",
+                        "nameEn": "Play Time",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Добавить друга",
+                        "nameEn": "Add Friend",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Заставка при запуске",
+                        "nameEn": "Start-up Intro",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Привязка клавиш",
+                        "nameEn": "KeyBind",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Просмотр шалкеров",
+                        "nameEn": "Shulker Preview",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Тема",
+                        "nameEn": "Theme",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Фейковый игрок",
                         "nameEn": "Fake Player",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Фри Лук",
+                        "nameEn": "Free Look",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Чат Хелпер",
+                        "nameEn": "Chat Helper",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Эмодзи в чате",
+                        "nameEn": "Chat Emoji",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Язык",
+                        "nameEn": "Language",
                         "enabled": false
                     }
                 ],
                 "other": [
                     {
-                        "name": "Конфиг",
-                        "nameEn": "Config",
-                        "enabled": true
+                        "name": "PvP Safe",
+                        "nameEn": "PvP Safe",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Безделушка",
+                        "nameEn": "Trinket",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Еда и питьё",
+                        "nameEn": "Use Tracker",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Защита имени",
+                        "nameEn": "Name Protect",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Звуки ударов",
+                        "nameEn": "Hit Sounds",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Кристаллы Энда",
+                        "nameEn": "End Crystals",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Настройка рук",
+                        "nameEn": "Hand Tweaks",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Низкая прочность брони",
+                        "nameEn": "Low Armor Durability",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Оптимизация",
+                        "nameEn": "Optimization",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Плавная камера",
+                        "nameEn": "Smooth Camera",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Подбор предметов",
+                        "nameEn": "Item Pickups",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Соотношение сторон",
+                        "nameEn": "Aspect Ratio",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Уведомления об эффектах",
+                        "nameEn": "Potion Tracker",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Фильтры экрана",
+                        "nameEn": "Screen Filters",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Эффект убийства",
+                        "nameEn": "Kill Effect",
+                        "enabled": false
                     }
                 ],
                 "interface": [
                     {
-                        "name": "ClickGUI",
-                        "nameEn": "ClickGUI",
-                        "enabled": true
-                    },
-                    {
-                        "name": "Медиаплеер",
-                        "nameEn": "Media Player",
+                        "name": "Cursor Particles",
+                        "nameEn": "Cursor Particles",
                         "enabled": false
                     },
                     {
-                        "name": "Улучшенные анимации",
-                        "nameEn": "Better Animations",
-                        "enabled": true
+                        "name": "Без рендера",
+                        "nameEn": "No Render",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Броня",
+                        "nameEn": "Armor",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Быстрая панель",
+                        "nameEn": "HotBar",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Водяной знак",
+                        "nameEn": "Watermark",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Горячие клавиши",
+                        "nameEn": "Hotkeys",
+                        "enabled": false
+                    },
+                    {
+                        "name": "График",
+                        "nameEn": "Graph",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Зелья",
+                        "nameEn": "Potions",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Значок игрока",
+                        "nameEn": "Player Badge",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Иконки",
+                        "nameEn": "Icons",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Инвентарь",
+                        "nameEn": "Inventory",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Индикатор",
+                        "nameEn": "Indicator",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Информация о цели",
+                        "nameEn": "Target HUD",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Информация об игроке",
+                        "nameEn": "Player Info",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Модель игрока",
+                        "nameEn": "Player Model",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Музыка",
+                        "nameEn": "Music",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Нажатия клавиш",
+                        "nameEn": "Keystrokes",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Направление",
+                        "nameEn": "Direction",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Низкое здоровье",
+                        "nameEn": "Low health",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Оверлей предметов",
+                        "nameEn": "Item Overlay",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Перезарядка",
+                        "nameEn": "Cooldowns",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Плавный интерфейс",
+                        "nameEn": "Smooth Interface",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Показатели",
+                        "nameEn": "Metrics",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Полоски боссов",
+                        "nameEn": "Boss Bars",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Приветствие",
+                        "nameEn": "Welcomer",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Прицел",
+                        "nameEn": "CrossHair",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Прогресс использования",
+                        "nameEn": "Use progress",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Размытие элементов",
+                        "nameEn": "Element Blur",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Расходники",
+                        "nameEn": "Consumable",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Серия попаданий",
+                        "nameEn": "Hit streak",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Серия убийств",
+                        "nameEn": "Kill Streak",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Список модулей",
+                        "nameEn": "Modules List",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Счётчик лагов",
+                        "nameEn": "Lag Meter",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Счётчик тотемов",
+                        "nameEn": "Totem count",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Сытость HUD",
+                        "nameEn": "Saturation HUD",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Табличка игроков",
+                        "nameEn": "Tab List",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Табло",
+                        "nameEn": "ScoreBoard",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Тотемы",
+                        "nameEn": "Totem Pop",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Уведомления",
+                        "nameEn": "Notifications",
+                        "enabled": false
+                    },
+                    {
+                        "name": "Урон от падения",
+                        "nameEn": "Fall Damage",
+                        "enabled": false
                     }
                 ],
                 "themes": [

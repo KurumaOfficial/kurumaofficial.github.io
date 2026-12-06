@@ -1,6 +1,6 @@
-import { deepClone, normalizeData } from '../core/data-utils.js?v=20260830b';
-import { DEFAULT_SITE_DATA } from './site-data.js?v=20260830b';
-import { SITE_DATA_LOCALE_OVERRIDES } from './site-data-locales.js';
+import { deepClone, normalizeData } from '../core/data-utils.js?v=20261206';
+import { DEFAULT_SITE_DATA } from './site-data.js?v=20261206';
+import { SITE_DATA_LOCALE_OVERRIDES } from './site-data-locales.js?v=20261206';
 
 /**
  * @fileoverview Locale-specific site data adapter.
@@ -125,9 +125,9 @@ function applySupportOverrides(siteData, localeOverrides) {
 /**
  * Returns a deep clone of site data with locale-specific overlays for the
  * bundled default content only.
- * @param {import('../core/data-utils.js?v=20260830b').SiteData} siteData
+ * @param {import('../core/data-utils.js?v=20261206').SiteData} siteData
  * @param {string} locale
- * @returns {import('../core/data-utils.js?v=20260830b').SiteData}
+ * @returns {import('../core/data-utils.js?v=20261206').SiteData}
  */
 export function localizeSiteData(siteData, locale) {
     const localized = deepClone(siteData);

@@ -141,7 +141,8 @@ export function formatBytes(bytes) {
 /** Valid release stage keys. */
 const VALID_FLAGS = /** @type {const} */ (['alpha', 'beta', 'release']);
 export const PRODUCT_LIFECYCLE_KEYS = /** @type {const} */ (['active', 'frozen', 'abandoned']);
-export const ROUTE_MODULE_KEYS = /** @type {const} */ (['player', 'world', 'utils', 'other', 'interface', 'themes']);
+const LEGACY_ROUTE_MODULE_KEYS = /** @type {const} */ (['player', 'world', 'utils', 'other', 'interface', 'themes']);
+export const ROUTE_MODULE_KEYS = /** @type {const} */ ([...LEGACY_ROUTE_MODULE_KEYS, 'visual', 'particles', 'client']);
 
 const PRODUCT_LIFECYCLE_ALIASES = Object.freeze({
     active: new Set(['active', 'активно']),
@@ -161,7 +162,7 @@ export function getProductLifecycleKey(value) {
 }
 
 /**
- * @typedef {{ name: string; nameEn: string; enabled: boolean }} RouteModuleItem
+ * @typedef {{ name: string; nameEn: string; enabled: boolean; wardrobe?: true }} RouteModuleItem
  */
 
 /**
@@ -172,6 +173,9 @@ export function getProductLifecycleKey(value) {
  *   other: RouteModuleItem[];
  *   interface: RouteModuleItem[];
  *   themes: RouteModuleItem[];
+ *   visual?: RouteModuleItem[];
+ *   particles?: RouteModuleItem[];
+ *   client?: RouteModuleItem[];
  * }} RouteModules
  */
 
@@ -186,6 +190,7 @@ function normalizeRouteModuleItem(raw, fallback = 'New function') {
         name: cleanText(src.name, fallback),
         nameEn: cleanText(src.nameEn, ''),
         enabled: Boolean(src.enabled ?? src.on),
+        ...(src.wardrobe === true ? { wardrobe: true } : {}),
     };
 }
 
@@ -219,8 +224,9 @@ export function normalizeRouteModules(raw) {
     };
 
     ROUTE_MODULE_KEYS.forEach((key) => {
-        const items = Array.isArray(src[key]) ? src[key] : [];
-        result[key] = items.map((item, index) => normalizeRouteModuleItem(item, `Function ${index + 1}`));
+        if (Array.isArray(src[key])) {
+            result[key] = src[key].map((item, index) => normalizeRouteModuleItem(item, `Function ${index + 1}`));
+        }
     });
 
     return result;

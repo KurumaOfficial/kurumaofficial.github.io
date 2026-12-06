@@ -13,10 +13,9 @@ export const SITE_DATA_LOCALE_OVERRIDES = Object.freeze({
                 status: 'active',
                 summary: 'Strange Visuals focuses on visual enhancements that do not violate server rules.',
                 instructions: Object.freeze([
-                    'Install Minecraft Fabric 1.21.11 in your launcher.',
-                    'Download Fabric API: https://modrinth.com/mod/fabric-api and place the file into the mods folder.',
-                    'Then download our mod and place it into the mods folder as well.',
-                    'Done — you can launch it.',
+                    'In your launcher, select Minecraft 1.21.11 and install Fabric Loader 0.20.1 or later.',
+                    'Download Strange-2.1.0.jar and place it in your mods folder.',
+                    'Launch this Minecraft profile with Java 21 or later.',
                 ]),
                 note: 'The mod file is available via the button below.',
                 // Per-item English names live alongside the Russian originals
@@ -97,10 +96,9 @@ export const SITE_DATA_LOCALE_OVERRIDES = Object.freeze({
                 status: 'active',
                 summary: 'Strange Visuals зосереджений на візуальних покращеннях, які не порушують правила серверів.',
                 instructions: Object.freeze([
-                    'Встановіть Minecraft Fabric 1.21.11 у своєму лаунчері.',
-                    'Завантажте Fabric API: https://modrinth.com/mod/fabric-api і покладіть файл у папку mods.',
-                    'Після цього завантажте наш мод і також покладіть його у папку mods.',
-                    'Готово — можна запускати.',
+                    'У лаунчері виберіть Minecraft 1.21.11 і встановіть Fabric Loader 0.20.1 або новіший.',
+                    'Завантажте Strange-2.1.0.jar і помістіть файл у папку mods.',
+                    'Запустіть цей профіль Minecraft з Java 21 або новішою.',
                 ]),
                 note: 'Файл мода доступний за кнопкою нижче.',
                 // Module names fall back to the Russian originals on the UA

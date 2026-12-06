@@ -1,6 +1,6 @@
-import { DEFAULT_SITE_DATA } from '../data/site-data.js?v=20260830b';
+import { DEFAULT_SITE_DATA } from '../data/site-data.js?v=20261206';
 import { detectLocaleFromPath, getLocalePath } from '../i18n/config.js?v=20260830b';
-import { normalizeData } from './data-utils.js?v=20260830b';
+import { normalizeData } from './data-utils.js?v=20261206';
 import { setInlineIcon } from './icons.js';
 import { cleanUrl, escapeHtml } from './dom.js?v=20260830b';
 import { LOCAL_DATA_KEY, SECRET_SEQUENCE, SOCIAL_PLATFORMS, SOCIAL_ICON_SVG } from './constants.js?v=20260830b';

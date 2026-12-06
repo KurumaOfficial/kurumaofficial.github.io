@@ -5,8 +5,8 @@ import { resolveRouteRelativePath } from '../i18n/config.js?v=20260830b';
 import { SOCIAL_PLATFORMS, SOCIAL_ICON_SVG } from '../core/constants.js?v=20260830b';
 import { cleanUrl, escapeHtml } from '../core/dom.js?v=20260830b';
 import { getIconMarkup, setInlineIcon } from '../core/icons.js';
-import { localizeSiteData } from '../data/localized-site-data.js?v=20260830b';
-import { getRouteModuleDisplayName } from '../core/data-utils.js?v=20260830b';
+import { localizeSiteData } from '../data/localized-site-data.js?v=20261206';
+import { getRouteModuleDisplayName } from '../core/data-utils.js?v=20261206';
 import {
   getAdminHref,
   getEffectiveSiteData,
@@ -16,9 +16,10 @@ import {
   initSharedThemeToggle,
   initSmoothRouteTransitions,
   navigateWithRouteTransition,
-} from '../core/site-shell.js?v=20260830b';
+} from '../core/site-shell.js?v=20261206';
 
-const CATEGORY_ORDER = Object.freeze(['player', 'world', 'utils', 'other', 'interface', 'themes']);
+const CATEGORY_ORDER = Object.freeze(['visual', 'player', 'world', 'particles', 'client', 'utils', 'other', 'interface', 'themes']);
+const FEATURE_CATEGORIES = Object.freeze(['visual', 'world', 'particles', 'client', 'other', 'interface']);
 
 /** localStorage key prefix for per-visitor GUI demo toggle state. */
 const GUI_STATE_KEY_PREFIX = 'aleph.gui.state';
@@ -64,6 +65,10 @@ function applyStoredGuiState(productId, tabKey, items) {
 
 const ROUTE_CATEGORY_META = Object.freeze({
   ru: {
+    visual: { title: 'Визуал', icon: 'auto_awesome' },
+    particles: { title: 'Частицы', icon: 'diamond' },
+    client: { title: 'Клиент', icon: 'build' },
+    wardrobe: 'Гардероб',
     player: { title: 'На игроке', icon: 'person' },
     world: { title: 'В мире', icon: 'public' },
     utils: { title: 'Утилиты', icon: 'build' },
@@ -76,6 +81,10 @@ const ROUTE_CATEGORY_META = Object.freeze({
     badgeOff: 'ВЫКЛ',
   },
   en: {
+    visual: { title: 'Visuals', icon: 'auto_awesome' },
+    particles: { title: 'Particles', icon: 'diamond' },
+    client: { title: 'Client', icon: 'build' },
+    wardrobe: 'Wardrobe',
     player: { title: 'Player', icon: 'person' },
     world: { title: 'World', icon: 'public' },
     utils: { title: 'Utilities', icon: 'build' },
@@ -88,6 +97,10 @@ const ROUTE_CATEGORY_META = Object.freeze({
     badgeOff: 'OFF',
   },
   ua: {
+    visual: { title: 'Візуал', icon: 'auto_awesome' },
+    particles: { title: 'Частинки', icon: 'diamond' },
+    client: { title: 'Клієнт', icon: 'build' },
+    wardrobe: 'Гардероб',
     player: { title: 'На гравці', icon: 'person' },
     world: { title: 'У світі', icon: 'public' },
     utils: { title: 'Утиліти', icon: 'build' },
@@ -966,7 +979,7 @@ function buildGuiList(elements, tabs, localeMeta, key, locale, productId) {
   if (!elements.gwBodyEl || !elements.gwSecEl || !elements.gwItemsEl) return;
 
   const meta = localeMeta[key] || localeMeta.player;
-  const rawItems = Array.isArray(tabs[key]) ? tabs[key] : [];
+  const rawItems = (tabs[key] || []).filter((item) => !item.wardrobe);
   const items = applyStoredGuiState(productId, key, rawItems);
   const scrollEl = elements.gwBodyEl.querySelector('.gw-scroll');
 
@@ -1105,6 +1118,33 @@ function renderGuiPreview(elements, previewContexts, previewState) {
 function renderModuleList(elements, tabKeys, tabs, localeMeta, locale) {
   if (!elements.modGridEl) return;
 
+  if (Array.isArray(tabs.visual)) {
+    const titles = {
+      ru: { world: 'Мир', other: 'Прочее' },
+      en: {},
+      ua: { world: 'Світ' },
+    }[locale] || {};
+    elements.modGridEl.classList.add('mod-grid--catalog');
+    elements.modGridEl.innerHTML = FEATURE_CATEGORIES.map((key) => {
+      const meta = localeMeta[key];
+      const items = tabs[key] || [];
+      if (!items.length) return '';
+      return `
+        <details class="mod-group reveal">
+          <summary class="mod-head">
+            ${iconHtml(meta.icon, 'ui-icon')}<span class="mod-head-name">${titles[key] || meta.title}</span><span class="mod-head-ct">${items.length}</span>
+          </summary>
+          <ul class="mod-items">
+            ${items.map((item) => `
+              <li class="mod-item"><span class="mod-item-name">${escapeHtml(getRouteModuleDisplayName(item, locale))}</span>${item.wardrobe ? `<span class="mod-badge wardrobe">${localeMeta.wardrobe}</span>` : ''}</li>
+            `).join('')}
+          </ul>
+        </details>
+      `;
+    }).join('');
+    return;
+  }
+
   elements.modGridEl.innerHTML = tabKeys.map((key) => {
     const meta = localeMeta[key] || localeMeta.player;
     const items = Array.isArray(tabs[key]) ? tabs[key] : [];
@@ -1228,7 +1268,7 @@ function boot() {
     languageOptions: getGuiPreviewLanguageOptions(localeController.locale),
     themeKey: getGuiPreviewThemeFromDocument(),
     tab: tabKeys[0] || 'player',
-    productId: String(routeProduct?.id || 'strange-visuals'),
+    productId: Array.isArray(tabs.visual) ? `${routeProduct.id}@${routeProduct.version}` : String(routeProduct?.id || 'strange-visuals'),
   };
 
   syncRouteIcons(elements);

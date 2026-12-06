@@ -1,4 +1,4 @@
-import { DEFAULT_SITE_DATA } from '../data/site-data.js?v=20260830b';
+import { DEFAULT_SITE_DATA } from '../data/site-data.js?v=20261206';
 import { GITHUB_CONFIG, LOCAL_DATA_KEY, SECRET_SEQUENCE, SOCIAL_PLATFORMS, SOCIAL_ICON_SVG } from '../core/constants.js?v=20260830b';
 import {
     deepClone,
@@ -13,9 +13,9 @@ import {
     normalizeTeamMember,
     ROUTE_MODULE_KEYS,
     toNumber,
-} from '../core/data-utils.js?v=20260830b';
+} from '../core/data-utils.js?v=20261206';
 import { cleanUrl, escapeHtml, optimizeDiscordAvatarUrl } from '../core/dom.js?v=20260830b';
-import { navigateWithRouteTransition } from '../core/site-shell.js?v=20260830b';
+import { navigateWithRouteTransition } from '../core/site-shell.js?v=20261206';
 import { createGitHubPublisher, fetchPublishedSiteData } from '../github/publisher.js';
 import { FLAG_SVG, getLocaleMeta, getLocalePath, getSiteBasePath, LOCALE_ORDER, normalizeLocale } from '../i18n/config.js?v=20260830b';
 
@@ -217,6 +217,9 @@ const ADMIN_MESSAGES = Object.freeze({
         mediaNoVideos: 'Видео не загружены.',
         fieldRouteModulesTitle: 'Модули',
         fieldRouteCategory: 'Категория',
+        fieldRouteCategoryVisual: 'Визуал',
+        fieldRouteCategoryParticles: 'Частицы',
+        fieldRouteCategoryClient: 'Клиент',
         fieldRouteCategoryPlayer: 'На игроке',
         fieldRouteCategoryWorld: 'В мире',
         fieldRouteCategoryUtils: 'Утилиты',
@@ -439,6 +442,9 @@ const ADMIN_MESSAGES = Object.freeze({
         mediaNoVideos: 'No videos uploaded.',
         fieldRouteModulesTitle: 'Modules',
         fieldRouteCategory: 'Category',
+        fieldRouteCategoryVisual: 'Visuals',
+        fieldRouteCategoryParticles: 'Particles',
+        fieldRouteCategoryClient: 'Client',
         fieldRouteCategoryPlayer: 'Player',
         fieldRouteCategoryWorld: 'World',
         fieldRouteCategoryUtils: 'Utilities',
@@ -661,6 +667,9 @@ const ADMIN_MESSAGES = Object.freeze({
         mediaNoVideos: 'Відео не завантажені.',
         fieldRouteModulesTitle: 'Модулі',
         fieldRouteCategory: 'Категорія',
+        fieldRouteCategoryVisual: 'Візуал',
+        fieldRouteCategoryParticles: 'Частинки',
+        fieldRouteCategoryClient: 'Клієнт',
         fieldRouteCategoryPlayer: 'На гравці',
         fieldRouteCategoryWorld: 'У світі',
         fieldRouteCategoryUtils: 'Утиліти',
@@ -1994,6 +2003,9 @@ export function createEditorController({ renderSite, showToast, locale = 'ru' })
     }
 
     function getRouteModuleLabel(key) {
+        if (['visual', 'particles', 'client'].includes(key)) {
+            return msg(`fieldRouteCategory${key[0].toUpperCase()}${key.slice(1)}`);
+        }
         const labels = ROUTE_MODULE_LABELS[normalizedLocale] || ROUTE_MODULE_LABELS.ru;
         return labels[key] || key;
     }
@@ -3582,7 +3594,7 @@ export function createEditorController({ renderSite, showToast, locale = 'ru' })
         const routeModules = ensureSelectedProductRouteModules();
         if (!routeModules) return;
         const activeKey = getSelectedRouteModuleKey();
-        routeModules[activeKey].push({
+        (routeModules[activeKey] ??= []).push({
             name: msg('newFunction'),
             nameEn: '',
             enabled: true,

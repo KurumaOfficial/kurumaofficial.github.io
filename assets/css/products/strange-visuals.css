@@ -1752,6 +1752,29 @@ html[data-theme-switching="true"] .gui-w {
 .mod-badge.on  { color:var(--green); background:rgba(76,175,110,.1); }
 .mod-badge.off { color:var(--text-muted); background:var(--surface); }
 
+.mod-grid--catalog { align-items:start; contain-intrinsic-size:auto 235px; }
+.mod-grid--catalog .mod-head {
+  border-bottom:0;
+  cursor:pointer;
+  list-style:none;
+}
+.mod-grid--catalog .mod-head::-webkit-details-marker { display:none; }
+.mod-grid--catalog .mod-head::after {
+  content:'';
+  width:6px;
+  height:6px;
+  margin:0 2px 3px 5px;
+  border:solid var(--text-muted);
+  border-width:0 1px 1px 0;
+  transform:rotate(45deg);
+}
+.mod-grid--catalog .mod-group[open] .mod-head { border-bottom:1px solid var(--border); }
+.mod-grid--catalog .mod-group[open] .mod-head::after { transform:rotate(225deg); margin-bottom:0; }
+.mod-grid--catalog .mod-head:focus-visible { outline:2px solid var(--text); outline-offset:-3px; }
+.mod-grid--catalog .mod-items { margin:0; list-style:none; }
+.mod-grid--catalog .mod-item { gap:8px; }
+.mod-badge.wardrobe { flex:none; color:var(--text-dim); background:var(--surface); }
+
 /* ─── GUI PREVIEW ─── */
 .preview-row {
   display:grid; grid-template-columns:1fr 1fr; gap:88px; align-items:center;
