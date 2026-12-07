@@ -7,12 +7,12 @@
  * @module components/renderer
  */
 
-import { DEFAULT_SITE_DATA } from '../data/site-data.js?v=20261206';
-import { localizeSiteData } from '../data/localized-site-data.js?v=20261206';
+import { DEFAULT_SITE_DATA } from '../data/site-data.js?v=20261207';
+import { localizeSiteData } from '../data/localized-site-data.js?v=20261207';
 import { SOCIAL_PLATFORMS, SOCIAL_ICON_SVG } from '../core/constants.js?v=20260830b';
 import { normalizeData, toNumber, getFlagMeta, getProductLifecycleKey } from '../core/data-utils.js?v=20260830b';
 import { cleanUrl, escapeHtml, linkify, optimizeDiscordAvatarUrl, $ } from '../core/dom.js?v=20260830b';
-import { navigateWithRouteTransition } from '../core/site-shell.js?v=20261206';
+import { navigateWithRouteTransition } from '../core/site-shell.js?v=20261207';
 import { resolveLocaleRootRelativePath } from '../i18n/config.js?v=20260830b';
 
 // ── Factory ─────────────────────────────────────────────────

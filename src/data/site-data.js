@@ -11,7 +11,7 @@ export const DEFAULT_SITE_DATA = {
         {
             "id": "strange-visuals",
             "title": "Strange Visuals",
-            "version": "2.1.0",
+            "version": "2.1.1",
             "tag": "active",
             "flag": "release",
             "status": "active",
@@ -23,12 +23,12 @@ export const DEFAULT_SITE_DATA = {
             "summary": "Strange Visuals сфокусирован на визуальных улучшениях, которые не нарушают правила серверов.",
             "instructions": [
                 "В лаунчере выберите Minecraft 1.21.11 и установите Fabric Loader 0.20.1 или новее.",
-                "Скачайте Strange-2.1.0.jar и поместите файл в папку mods.",
-                "Запустите этот профиль Minecraft с Java 21 или новее."
+                "Скачайте Strange-2.1.1.jar и поместите файл в папку mods.",
+                "Запустите этот профиль Minecraft с Java 21 или новее. В Fabric эта сборка отображается как 2.1.0."
             ],
             "sourceUrl": "",
-            "downloadUrl": "https://github.com/KurumaOfficial/kurumaofficial.github.io/releases/download/strange-visuals-2.1.0/Strange-2.1.0.jar",
-            "downloadName": "Strange-2.1.0.jar",
+            "downloadUrl": "https://github.com/KurumaOfficial/kurumaofficial.github.io/releases/download/strange-visuals-2.1.1/Strange-2.1.1.jar",
+            "downloadName": "Strange-2.1.1.jar",
             "detailUrl": "products/strange-visuals/",
             "note": "Файл мода доступен по кнопке ниже.",
             "autoRouteRedirect": false,

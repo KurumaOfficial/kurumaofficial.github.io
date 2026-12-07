@@ -5,7 +5,7 @@ import { resolveRouteRelativePath } from '../i18n/config.js?v=20260830b';
 import { SOCIAL_PLATFORMS, SOCIAL_ICON_SVG } from '../core/constants.js?v=20260830b';
 import { cleanUrl, escapeHtml } from '../core/dom.js?v=20260830b';
 import { getIconMarkup, setInlineIcon } from '../core/icons.js';
-import { localizeSiteData } from '../data/localized-site-data.js?v=20261206';
+import { localizeSiteData } from '../data/localized-site-data.js?v=20261207';
 import { getRouteModuleDisplayName } from '../core/data-utils.js?v=20261206';
 import {
   getAdminHref,
@@ -16,7 +16,7 @@ import {
   initSharedThemeToggle,
   initSmoothRouteTransitions,
   navigateWithRouteTransition,
-} from '../core/site-shell.js?v=20261206';
+} from '../core/site-shell.js?v=20261207';
 
 const CATEGORY_ORDER = Object.freeze(['visual', 'player', 'world', 'particles', 'client', 'utils', 'other', 'interface', 'themes']);
 const FEATURE_CATEGORIES = Object.freeze(['visual', 'world', 'particles', 'client', 'other', 'interface']);

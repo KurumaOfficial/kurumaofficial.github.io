@@ -1,6 +1,6 @@
 import { deepClone, normalizeData } from '../core/data-utils.js?v=20261206';
-import { DEFAULT_SITE_DATA } from './site-data.js?v=20261206';
-import { SITE_DATA_LOCALE_OVERRIDES } from './site-data-locales.js?v=20261206';
+import { DEFAULT_SITE_DATA } from './site-data.js?v=20261207';
+import { SITE_DATA_LOCALE_OVERRIDES } from './site-data-locales.js?v=20261207';
 
 /**
  * @fileoverview Locale-specific site data adapter.

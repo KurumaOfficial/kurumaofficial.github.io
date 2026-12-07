@@ -1,4 +1,4 @@
-import { DEFAULT_SITE_DATA } from '../data/site-data.js?v=20261206';
+import { DEFAULT_SITE_DATA } from '../data/site-data.js?v=20261207';
 import { GITHUB_CONFIG, LOCAL_DATA_KEY, SECRET_SEQUENCE, SOCIAL_PLATFORMS, SOCIAL_ICON_SVG } from '../core/constants.js?v=20260830b';
 import {
     deepClone,
@@ -15,7 +15,7 @@ import {
     toNumber,
 } from '../core/data-utils.js?v=20261206';
 import { cleanUrl, escapeHtml, optimizeDiscordAvatarUrl } from '../core/dom.js?v=20260830b';
-import { navigateWithRouteTransition } from '../core/site-shell.js?v=20261206';
+import { navigateWithRouteTransition } from '../core/site-shell.js?v=20261207';
 import { createGitHubPublisher, fetchPublishedSiteData } from '../github/publisher.js';
 import { FLAG_SVG, getLocaleMeta, getLocalePath, getSiteBasePath, LOCALE_ORDER, normalizeLocale } from '../i18n/config.js?v=20260830b';
 

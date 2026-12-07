@@ -809,6 +809,11 @@ html[data-theme-switching="true"] .gui-w {
   white-space:nowrap;
 }
 
+.hero-meta-value.hero-meta-value--license {
+  font-size:14px;
+  white-space:normal;
+}
+
 .hero-meta-label {
   margin-top:5px;
   font-size:10.5px;

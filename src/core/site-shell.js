@@ -1,4 +1,4 @@
-import { DEFAULT_SITE_DATA } from '../data/site-data.js?v=20261206';
+import { DEFAULT_SITE_DATA } from '../data/site-data.js?v=20261207';
 import { detectLocaleFromPath, getLocalePath } from '../i18n/config.js?v=20260830b';
 import { normalizeData } from './data-utils.js?v=20261206';
 import { setInlineIcon } from './icons.js';

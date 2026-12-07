@@ -14,8 +14,8 @@ export const SITE_DATA_LOCALE_OVERRIDES = Object.freeze({
                 summary: 'Strange Visuals focuses on visual enhancements that do not violate server rules.',
                 instructions: Object.freeze([
                     'In your launcher, select Minecraft 1.21.11 and install Fabric Loader 0.20.1 or later.',
-                    'Download Strange-2.1.0.jar and place it in your mods folder.',
-                    'Launch this Minecraft profile with Java 21 or later.',
+                    'Download Strange-2.1.1.jar and place it in your mods folder.',
+                    'Launch this Minecraft profile with Java 21 or later. Fabric displays this build as version 2.1.0.',
                 ]),
                 note: 'The mod file is available via the button below.',
                 // Per-item English names live alongside the Russian originals
@@ -97,8 +97,8 @@ export const SITE_DATA_LOCALE_OVERRIDES = Object.freeze({
                 summary: 'Strange Visuals зосереджений на візуальних покращеннях, які не порушують правила серверів.',
                 instructions: Object.freeze([
                     'У лаунчері виберіть Minecraft 1.21.11 і встановіть Fabric Loader 0.20.1 або новіший.',
-                    'Завантажте Strange-2.1.0.jar і помістіть файл у папку mods.',
-                    'Запустіть цей профіль Minecraft з Java 21 або новішою.',
+                    'Завантажте Strange-2.1.1.jar і помістіть файл у папку mods.',
+                    'Запустіть цей профіль Minecraft з Java 21 або новішою. У Fabric ця збірка відображається як 2.1.0.',
                 ]),
                 note: 'Файл мода доступний за кнопкою нижче.',
                 // Module names fall back to the Russian originals on the UA
