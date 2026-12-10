@@ -26,7 +26,7 @@ export const DEFAULT_SITE_DATA = {
                 "Скачайте Strange-2.1.1.jar и поместите файл в папку mods.",
                 "Запустите этот профиль Minecraft с Java 21 или новее. В Fabric эта сборка отображается как 2.1.0."
             ],
-            "sourceUrl": "",
+            "sourceUrl": "https://github.com/KurumaOfficial/Strange_Visuals",
             "downloadUrl": "https://github.com/KurumaOfficial/kurumaofficial.github.io/releases/download/strange-visuals-2.1.1/Strange-2.1.1.jar",
             "downloadName": "Strange-2.1.1.jar",
             "detailUrl": "products/strange-visuals/",
