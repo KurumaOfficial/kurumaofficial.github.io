@@ -11,7 +11,7 @@ export const DEFAULT_SITE_DATA = {
         {
             "id": "strange-visuals",
             "title": "Strange Visuals",
-            "version": "2.1.1",
+            "version": "2.1.2",
             "tag": "active",
             "flag": "release",
             "status": "active",
@@ -20,15 +20,15 @@ export const DEFAULT_SITE_DATA = {
             "sortOrder": 1,
             "tone": "green",
             "cardBannerUrl": "./assets/media/strange-visuals/card-banner.jpg",
-            "summary": "Strange Visuals сфокусирован на визуальных улучшениях, которые не нарушают правила серверов.",
+            "summary": "Настраивайте интерфейс Minecraft, цвета хитбоксов и эффекты вокруг цели. В версии 2.1.2 можно импортировать профили Pulse.",
             "instructions": [
                 "В лаунчере выберите Minecraft 1.21.11 и установите Fabric Loader 0.20.1 или новее.",
-                "Скачайте Strange-2.1.1.jar и поместите файл в папку mods.",
-                "Запустите этот профиль Minecraft с Java 21 или новее. В Fabric эта сборка отображается как 2.1.0."
+                "Поместите Strange-2.1.2.jar в папку mods, заменив предыдущую версию мода.",
+                "Запустите этот профиль Minecraft с Java 21 или новее."
             ],
             "sourceUrl": "https://github.com/KurumaOfficial/Strange_Visuals",
-            "downloadUrl": "https://github.com/KurumaOfficial/kurumaofficial.github.io/releases/download/strange-visuals-2.1.1/Strange-2.1.1.jar",
-            "downloadName": "Strange-2.1.1.jar",
+            "downloadUrl": "https://github.com/KurumaOfficial/Strange_Visuals/releases/download/v2.1.2/Strange-2.1.2.jar",
+            "downloadName": "Strange-2.1.2.jar",
             "detailUrl": "products/strange-visuals/",
             "note": "Файл мода доступен по кнопке ниже.",
             "autoRouteRedirect": false,
